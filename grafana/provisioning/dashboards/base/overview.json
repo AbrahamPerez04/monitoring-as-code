@@ -1,0 +1,57 @@
+{
+  "title": "Overview (Homelab)",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Prometheus UP",
+      "targets": [
+        {
+          "expr": "up{job='prometheus'}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Grafana UP",
+      "targets": [
+        {
+          "expr": "up{job='blackbox-http'}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 4,
+        "w": 4,
+        "x": 4,
+        "y": 0
+      }
+    },
+    {
+      "type": "graph",
+      "title": "HTTP probe duration (ms)",
+      "targets": [
+        {
+          "expr": "probe_duration_seconds{job='blackbox-http'} * 1000",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 4
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+groups:
+- name: general
+  rules:
+  - alert: InstanceDown
+    expr: up == 0
+    for: 2m
+    labels: {severity: critical}
+    annotations:
+      summary: "Target caído: {{ $labels.job }} / {{ $labels.instance }}"
+      description: "El objetivo no responde a Prometheus desde hace 2m."
+
+  - alert: HighCPULoad
+    expr: (1 - avg(rate(node_cpu_seconds_total{mode="idle"}[1m])) by (instance)) > 0.7
+    for: 1m
+    labels: {severity: warning}
+    annotations:
+      summary: "CPU alta en {{ $labels.instance }}"
+      description: "Uso > 70% durante 1m"
+
+  - alert: LowDiskSpace
+    expr: (node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay"}) < 0.1
+    for: 10m
+    labels: {severity: critical}
+    annotations:
+      summary: "Espacio en disco bajo en {{ $labels.instance }}"
+      description: "Partición con <10% libre."
+
+  - alert: EndpointDown
+    expr: probe_success{job=~"blackbox-.*"} == 0
+    for: 2m
+    labels: {severity: critical}
+    annotations:
+      summary: "Servicio no responde {{ $labels.instance }}"
+      description: "Fallo de probe en {{ $labels.instance }}."

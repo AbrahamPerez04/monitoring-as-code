@@ -1,0 +1,41 @@
+{
+  "title": "Containers (cAdvisor)",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "type": "graph",
+      "title": "Container CPU (cores)",
+      "targets": [
+        {
+          "expr": "rate(container_cpu_usage_seconds_total{image!='',container!=''}[5m])",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "graph",
+      "title": "Container Memory (bytes)",
+      "targets": [
+        {
+          "expr": "container_memory_usage_bytes{image!='',container!=''}",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 8
+      }
+    }
+  ]
+}
